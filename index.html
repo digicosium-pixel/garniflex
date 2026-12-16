@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garniflex - Revêtement de cylindres</title>
+<style>
+:root { --nuit:#0b1f3a; --nuit2:#12305a; --jaune:#f5c400; --blanc:#f7f9fc; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:system-ui,Arial,sans-serif; color:var(--nuit); background:var(--blanc); }
+header { position:fixed; top:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:16px 6%; background:rgba(11,31,58,.92); z-index:10; }
+.logo { color:var(--jaune); font-weight:800; font-size:1.5rem; letter-spacing:2px; }
+nav a { color:#fff; text-decoration:none; margin-left:24px; transition:color .3s; }
+nav a:hover { color:var(--jaune); }
+
+/* Diaporama */
+.slider { position:relative; height:100vh; overflow:hidden; background:var(--nuit); }
+.slide { position:absolute; inset:0; opacity:0; transition:opacity 1s; background-size:cover; background-position:center; display:flex; align-items:center; padding:0 6%; }
+.slide.actif { opacity:1; }
+.slide::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(11,31,58,.85),rgba(11,31,58,.2)); }
+.slide h1 { position:relative; color:#fff; font-size:clamp(2rem,5vw,3.8rem); max-width:760px; text-transform:uppercase; }
+.slide h1 span { color:var(--jaune); }
+.fleche { position:absolute; top:50%; transform:translateY(-50%); z-index:5; background:rgba(245,196,0,.9); border:none; color:var(--nuit); font-size:1.6rem; width:50px; height:50px; border-radius:50%; cursor:pointer; transition:transform .3s; }
+.fleche:hover { transform:translateY(-50%) scale(1.15); }
+#prec { left:20px; }
+#suiv { right:20px; }
+
+section { padding:90px 6%; }
+h2 { font-size:2rem; margin-bottom:40px; }
+.cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+.carte { background:#fff; padding:30px; border-radius:16px; border-top:5px solid var(--jaune); box-shadow:0 8px 24px rgba(0,0,0,.08); transition:transform .4s, box-shadow .4s, background .4s; }
+.carte:hover { transform:scale(1.06); background:var(--nuit); color:#fff; box-shadow:0 16px 40px rgba(0,0,0,.25); }
+.carte h3 { margin-bottom:10px; }
+footer { background:var(--nuit); color:#fff; text-align:center; padding:30px; }
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GARNIFLEX</div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#services">Services</a>
+<a href="#apropos">À propos</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="slider" id="accueil">
+<div class="slide actif" style="background-image:url('Hero 1.jpg')">
+<h1>Fabrication de pièces techniques pour <span>toutes maintenances industrielles</span></h1>
+</div>
+<div class="slide" style="background-image:url('Hero 2.jpg')">
+<h1>Revêtement de <span>cylindres</span></h1>
+</div>
+<button class="fleche" id="prec">&#8249;</button>
+<button class="fleche" id="suiv">&#8250;</button>
+</div>
+
+<section id="services">
+<h2>Nos services</h2>
+<div class="cartes">
+<div class="carte"><h3>Garnissage caoutchouc</h3><p>Nitrile NBR, uréthane, EPDM et silicone, du Shore 20 à 90.</p></div>
+<div class="carte"><h3>Garnissage polyuréthane</h3><p>Roues, rouleaux, galets et pièces techniques, très résistants à l'abrasion.</p></div>
+<div class="carte"><h3>Pièces techniques</h3><p>Fabrication pour toutes maintenances industrielles.</p></div>
+</div>
+</section>
+
+<section id="apropos">
+<h2>À propos</h2>
+<p>Garniflex conçoit, prototype et fabrique des pièces en élastomère à Beni-Mered, Blida.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>+213 25 43 01 02 · +213 661 91 01 02 · contact@garniflex.com</p>
+</section>
+
+<footer>© Garniflex, tous droits réservés.</footer>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let i = 0;
+function montrer(n) {
+  slides[i].classList.remove('actif');
+  i = (n + slides.length) % slides.length;
+  slides[i].classList.add('actif');
+}
+document.getElementById('suiv').onclick = () => montrer(i + 1);
+document.getElementById('prec').onclick = () => montrer(i - 1);
+setInterval(() => montrer(i + 1), 5000);
+</script>
+
+</body>
+</html>
